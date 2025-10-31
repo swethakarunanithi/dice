@@ -1,0 +1,119 @@
+/* 🎮 Dice Game Cool UI */
+
+.game-container {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #222, #111);
+  color: #fff;
+  font-family: "Poppins", sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  text-align: center;
+}
+
+h1 {
+  font-size: 3rem;
+  background: linear-gradient(90deg, #00e0ff, #00ff7f);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 15px #00ffff55;
+}
+
+h3 {
+  margin-top: 5px;
+  font-weight: 400;
+  color: #ccc;
+}
+
+.score-section {
+  display: flex;
+  justify-content: space-between;
+  width: 80%;
+  margin-top: 40px;
+}
+
+.player-side,
+.computer-side {
+  text-align: center;
+  flex: 1;
+}
+
+.btn {
+  padding: 12px 30px;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.2rem;
+  color: #fff;
+  background-color: #00bfff; 
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+.player-btn {
+  background: linear-gradient(135deg, #ff416c, #ff4b2b);
+}
+
+.computer-btn {
+  background: linear-gradient(135deg, #4caf50, #2ecc71);
+}
+
+.restart-btn {
+  background: linear-gradient(135deg, #2196f3, #00bcd4);
+  margin-top: 30px;
+}
+
+.btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+}
+
+/* 🎲 Dice animation */
+.dice-img {
+  position: absolute;
+  top: 50%;
+  width: 120px;
+  border-radius: 20px;
+  box-shadow: 0 0 20px #00ffff66;
+  animation: rollSpin 0.6s linear;
+  transform: translateY(-50%);
+  transition: all 1s ease;
+}
+
+.dice-img.left {
+  left: 20%;
+}
+
+.dice-img.right {
+  right: 20%;
+}
+
+@keyframes rollSpin {
+  0% {
+    transform: translateY(-50%) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translateY(-50%) rotate(360deg) scale(1.1);
+  }
+  100% {
+    transform: translateY(-50%) rotate(720deg) scale(1);
+  }
+}
+
+/* 🏆 Winner glow */
+.winner {
+  margin-top: 50px;
+  font-size: 2.5rem;
+  animation: glowText 1.5s ease infinite alternate;
+}
+
+@keyframes glowText {
+  from {
+    text-shadow: 0 0 10px #00e0ff, 0 0 20px #00e0ff;
+  }
+  to {
+    text-shadow: 0 0 20px #00ff7f, 0 0 40px #00ff7f;
+  }
+}
